@@ -62,6 +62,16 @@
       autoload -Uz bashcompinit && bashcompinit
 
       command -v jj >/dev/null && source <(COMPLETE=zsh jj)
+
+      # `jj pr-review <pr> [base]` expands to `util exec`, so jj has no completer
+      # for its arguments. Complete them as `jj new` revisions instead.
+      if (( $+functions[_clap_dynamic_completer_jj] )); then
+        _jj_with_aliases() {
+          (( CURRENT > 2 )) && [[ $words[2] == pr-review ]] && words[2]=new
+          _clap_dynamic_completer_jj "$@"
+        }
+        compdef _jj_with_aliases jj
+      fi
       command -v aws_completer >/dev/null && complete -C aws_completer aws
 
       jj-bookmark-prune() {
