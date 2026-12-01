@@ -74,8 +74,18 @@ in
         keys.picker = {
           A-j = "move_down";
           A-k = "move_up";
-          A-J = "preview_scroll_down";
-          A-K = "preview_scroll_up";
+          A-f = "preview_scroll_down";
+          A-b = "preview_scroll_up";
+        };
+
+        # C-c removes the selected item and keeps the picker open. This
+        # replaces the default C-c = "cancel" in these pickers, so use esc to
+        # close them.
+        keys.buffer-picker = {
+          C-c = "close_buffer";
+        };
+        keys.quicklist-picker = {
+          C-c = "remove_entry";
         };
 
         # Completion and code action menus.

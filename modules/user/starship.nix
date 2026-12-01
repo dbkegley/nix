@@ -1,7 +1,8 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 {
   programs.starship = {
     enable = true;
+    package = pkgs.unstable.starship;
     enableZshIntegration = true;
     settings = {
       add_newline = true;

@@ -9,6 +9,7 @@
 {
   imports = [
     ./user/packages.nix
+    ./user/rex.nix
     ./user/ghostty.nix
     ./user/git.nix
     ./user/claude-code.nix

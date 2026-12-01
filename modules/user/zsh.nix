@@ -77,6 +77,11 @@
       jj-bookmark-prune() {
         jj bookmark list -r 'stale_bookmarks()' -T 'name ++ "\n"' | xargs -r jj bookmark delete
       }
+
+      # add rex to PATH since rex is not installed by nix yet
+      if [ -n "$REX_BIN_DIR" ]; then
+        export PATH="$REX_BIN_DIR:$PATH"
+      fi
     '';
   };
 }
