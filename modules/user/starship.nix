@@ -9,11 +9,7 @@
         "$username"
         "$hostname"
         "$directory"
-        "$git_branch"
-        "$git_commit"
-        "$git_state"
-        "$git_metrics"
-        "$git_status"
+        "$vcs"
         "$sudo"
         "$cmd_duration"
         "$line_break"
@@ -24,6 +20,15 @@
         "$shell"
         "$character"
       ];
+      vcs = {
+        order = [
+          "jj"
+          "git"
+          "hg"
+          "pijul"
+          "fossil"
+        ];
+      };
     };
   };
 }
