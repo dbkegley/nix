@@ -65,8 +65,7 @@ in
         cmd-b = "exec-and-forget open -a Firefox";
         cmd-p = "exec-and-forget open -a 1Password";
         cmd-s = "exec-and-forget open -a Slack";
-        cmd-semicolon = "exec-and-forget open -a Ghostty";
-        cmd-quote = "exec-and-forget open -a Claude";
+        cmd-semicolon = "exec-and-forget open -a Rex";
 
         cmd-m = "exec-and-forget open -a 'Mission Control'";
 
@@ -101,17 +100,9 @@ in
           "if".app-id = "com.tinyspeck.slackmacgap";
           run = "move-node-to-workspace 1";
         }
-        # Ghostty uses macOS native tabs, which macOS reports as separate
-        # windows, so each new tab would split the column. `layout tiling` did
-        # not help; floating is Ghostty's documented fallback, and floating
-        # windows are never split. Ghostty starts maximized (ghostty.nix), so it
-        # still fills its workspace.
-        # https://ghostty.org/docs/help/macos-tiling-wms
-        # https://github.com/nikitabobko/AeroSpace/issues/68
         {
-          "if".app-id = "com.mitchellh.ghostty";
+          "if".app-id = "com.superlogical.rex";
           run = [
-            "layout floating"
             "move-node-to-workspace 2"
           ];
         }
@@ -128,6 +119,17 @@ in
         {
           "if".workspace = "1";
           run = "move-node-to-workspace 5";
+        }
+        # Workspaces 2 (Rex) and 3 (Firefox) are dedicated: any other window
+        # that opens while one of them is focused goes to workspace 4. The app
+        # rules above match first, so new Rex and Firefox windows stay put.
+        {
+          "if".workspace = "2";
+          run = "move-node-to-workspace 4";
+        }
+        {
+          "if".workspace = "3";
+          run = "move-node-to-workspace 4";
         }
       ];
     };
