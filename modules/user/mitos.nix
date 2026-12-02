@@ -72,10 +72,10 @@ in
 
         # Applies to every picker (file, buffer, git, file explorer, and others).
         keys.picker = {
-          A-j = "move_down";
-          A-k = "move_up";
-          A-f = "preview_scroll_down";
-          A-b = "preview_scroll_up";
+          C-j = "move_down";
+          C-k = "move_up";
+          C-f = "preview_scroll_down";
+          C-b = "preview_scroll_up";
         };
 
         # C-c removes the selected item and keeps the picker open. This
@@ -90,8 +90,8 @@ in
 
         # Completion and code action menus.
         keys.menu = {
-          A-j = "move_down";
-          A-k = "move_up";
+          C-j = "move_down";
+          C-k = "move_up";
         };
       };
 
