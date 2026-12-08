@@ -20,6 +20,7 @@
         mouse-scroll-multiplier = 2;
         maximize = isDarwin;
         keybind = [
+          "ctrl+enter=unbind"
           "alt+t=new_tab"
           "alt+n=new_window"
           "alt+w=close_surface" # close the active tab or split

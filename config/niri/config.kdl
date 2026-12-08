@@ -21,13 +21,13 @@ input {
     }
 }
 
-// Niri places DP-8 after these explicitly positioned displays.
+// Niri places the 27GN7 immediately to the right of the positioned displays.
 output "eDP-1" {
     scale 2
     position x=0 y=0
 }
 
-output "DP-7" {
+output "LG Electronics LG HDR 4K 0x00053731" {
     mode "3840x2160@60"
     scale 1.75
     // The built-in display is 2880 pixels wide at 2× scale.
@@ -269,6 +269,10 @@ binds {
     Mod+Shift+L { move-column-right; }
     Mod+Shift+J { move-window-to-workspace-down; }
     Mod+Shift+K { move-window-to-workspace-up; }
+
+    Mod+Tab { focus-monitor-next; }
+    Mod+Ctrl+Shift+H { move-window-to-monitor-left; }
+    Mod+Ctrl+Shift+L { move-window-to-monitor-right; }
 
     // Consume one window from the right to the bottom of the focused column.
     Mod+Comma  { consume-window-into-column; }

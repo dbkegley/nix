@@ -2,7 +2,9 @@ sandbox_mode = "workspace-write"
 approval_policy = "never"
 
 developer_instructions = """
-When drafting commit messages or pull requests, omit AI attribution, including Co-authored-by trailers for AI assistants and generated-by footers. Prefer jj instead of git for source control, only falling back to git if jj is unavailable.
+When drafting commit messages or pull requests, omit AI attribution, including Co-authored-by trailers for AI assistants and generated-by footers. Prefer jj instead of git for source control, only falling back to git if jj is unavailable. When
+running jj commands, always use the readonly
+`--ignore-working-copy` flag to avoid conflicts.
 """
 
 [marketplaces.simple-english]
@@ -34,8 +36,8 @@ trusted_hash = "sha256:c5e1a8708ffb2a08cf073f0cb25debaf7bbd786a660b1d4b7e21ea6a5
 screen_reader_detection_done = true
 
 [tui.keymap.list]
-move_down = ["down", "alt-j"]
-move_up = ["up", "alt-k"]
+move_down = ["down", "alt-j", "ctrl-j"]
+move_up = ["up", "alt-k", "ctrl-k"]
 
 [tui.model_availability_nux]
 "gpt-6.1-sol" = 4
