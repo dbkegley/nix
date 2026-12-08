@@ -13,17 +13,22 @@
 # Grant Accessibility access on first launch (System Settings > Privacy &
 # Security > Accessibility).
 #
-# Monitors: workspace 1 (Slack) is pinned to the built-in display, and every
-# other workspace to the macOS main display. With an external monitor, set it as
-# the main display once (System Settings > Displays > Use as > Main display);
-# macOS remembers that per monitor.
+# Monitors, left to right: the built-in display, monitor 1 (the macOS main
+# display), and monitor 2.
+#   built-in   workspaces 1 (Slack) and J (junk: main windows of background
+#              apps, such as 1Password, Zoom and Music)
+#   monitor 1  workspaces 2 (Rex) and 4
+#   monitor 2  workspaces 3 (Firefox) and 5
+# Arrange the displays in this order in System Settings > Displays, and set
+# monitor 1 as the main display (Use as > Main display). macOS remembers both
+# per monitor.
 #
 # AeroSpace's bindings win over app shortcuts, but not over macOS system
 # shortcuts (System Settings > Keyboard > Keyboard Shortcuts). Do not assign
 # those to the Cmd keys bound here.
 { lib, ... }:
 let
-  workspaces = map toString (lib.range 1 5);
+  workspaces = map toString (lib.range 1 5) ++ [ "J" ];
 in
 {
   services.aerospace = {
@@ -37,17 +42,16 @@ in
       persistent-workspaces = workspaces;
 
       mode.main.binding = {
-        # h/l carry the focused window to the previous/next workspace on the
+        # h/l carry the focused window to the monitor on the left/right, into
+        # that monitor's visible workspace, and follow it. No wrap-around: at
+        # the leftmost or rightmost monitor nothing happens.
+        cmd-shift-h = "move-node-to-monitor --focus-follows-window left";
+        cmd-shift-l = "move-node-to-monitor --focus-follows-window right";
+        # j/k carry the focused window to the next/previous workspace on the
         # focused monitor, empty or not, and follow it, so repeated presses keep
-        # carrying it.
-        cmd-shift-h = "move-node-to-workspace --wrap-around --focus-follows-window prev";
-        cmd-shift-l = "move-node-to-workspace --wrap-around --focus-follows-window next";
-        # j/k move the focused window one position forward/back in window order
-        # (the same order cmd-j cycles) by swapping it with its neighbor. The
-        # layout is unchanged, and focus stays on the moved window. No
-        # wrap-around: at the end it stops instead of swapping with the first.
-        cmd-shift-j = "swap dfs-next";
-        cmd-shift-k = "swap dfs-prev";
+        # carrying it. On the built-in display (one workspace) they do nothing.
+        cmd-shift-j = "move-node-to-workspace --wrap-around --focus-follows-window next";
+        cmd-shift-k = "move-node-to-workspace --wrap-around --focus-follows-window prev";
 
         cmd-shift-slash = "layout tiles horizontal vertical";
         cmd-shift-comma = "layout accordion horizontal vertical";
@@ -58,6 +62,10 @@ in
         cmd-shift-equal = "resize smart +50";
 
         cmd-shift-tab = "workspace-back-and-forth";
+
+        # Jump to the junk workspace J. cmd-shift-tab returns to the workspace
+        # you came from.
+        cmd-u = "workspace J";
 
         # App hotkeys (formerly skhd). `open -a` launches the app or focuses it
         # if it is already running, and AeroSpace then switches to the app's
@@ -86,19 +94,47 @@ in
 
       # "built-in" is a case-insensitive regex matched against the monitor name
       # ("Built-in Retina Display"). "main" is the display set as Main in System
-      # Settings > Displays.
+      # Settings > Displays. A number is the monitor's position, counted from
+      # the left, so 3 is the rightmost of three monitors. nix-darwin allows
+      # only strings in a pattern list, so the number cannot have a fallback.
       workspace-to-monitor-force-assignment = {
         "1" = "built-in";
-      }
-      // lib.genAttrs (lib.remove "1" workspaces) (_: "main");
+        J = "built-in";
+        "2" = "main";
+        "4" = "main";
+        "3" = 3;
+        "5" = 3;
+      };
 
       # New windows of these apps go to a fixed workspace. The rules also apply
-      # to windows that already exist when AeroSpace starts. The first matching
-      # rule wins.
+      # to windows that already exist when AeroSpace starts. Windows of every
+      # other app open in the focused workspace on the focused monitor.
       on-window-detected = [
         {
           "if".app-id = "com.tinyspeck.slackmacgap";
           run = "move-node-to-workspace 1";
+        }
+        # Junk workspace J: only the main window of each background app goes
+        # there, matched by its title. Popups and other windows of these apps
+        # do not match and open in the focused workspace, for example the
+        # 1Password window titled "1Password" and the "Zoom Meeting" window.
+        # A rule runs once, when the window opens, so a later title change does
+        # not move the window.
+        {
+          # "<account> — <view> — 1Password"
+          "if".app-id = "com.1password.1password";
+          "if".window-title-regex-substring = " — 1Password$";
+          run = "move-node-to-workspace J";
+        }
+        {
+          "if".app-id = "us.zoom.xos";
+          "if".window-title-regex-substring = "^Zoom Workplace$";
+          run = "move-node-to-workspace J";
+        }
+        {
+          "if".app-id = "com.apple.Music";
+          "if".window-title-regex-substring = "^Music$";
+          run = "move-node-to-workspace J";
         }
         {
           "if".app-id = "com.superlogical.rex";
@@ -109,27 +145,6 @@ in
         {
           "if".app-id = "org.mozilla.firefox";
           run = "move-node-to-workspace 3";
-        }
-        {
-          "if".app-id = "com.anthropic.claudefordesktop";
-          run = "move-node-to-workspace 4";
-        }
-        # Keep the laptop screen for Slack only: any other window that opens
-        # while Slack's workspace is focused goes to workspace 5.
-        {
-          "if".workspace = "1";
-          run = "move-node-to-workspace 5";
-        }
-        # Workspaces 2 (Rex) and 3 (Firefox) are dedicated: any other window
-        # that opens while one of them is focused goes to workspace 4. The app
-        # rules above match first, so new Rex and Firefox windows stay put.
-        {
-          "if".workspace = "2";
-          run = "move-node-to-workspace 4";
-        }
-        {
-          "if".workspace = "3";
-          run = "move-node-to-workspace 4";
         }
       ];
     };
