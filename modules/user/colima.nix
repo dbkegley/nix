@@ -60,9 +60,34 @@ let
   # `docker buildx ...` goes to buildx. Every other subcommand goes to nerdctl.
   # Only a leading `buildx` is routed; global Docker flags before it are not
   # supported.
+  #
+  # With the remote driver, `buildx build` without an output flag keeps the
+  # result only in the build cache, so a later `docker run` of the tag tries a
+  # registry pull. The wrapper adds `--output=type=image` in that case, which
+  # writes the tagged image to the k8s.io namespace that nerdctl reads (see
+  # buildkitd.toml below). `--load` needs a Docker daemon, which colima does not
+  # run, so the wrapper replaces it with the same output.
   docker = pkgs.writeShellScriptBin "docker" ''
     if [ "''${1:-}" = buildx ]; then
       shift
+      if [ "''${1:-}" = build ]; then
+        shift
+        args=()
+        has_output=
+        for arg in "$@"; do
+          case "$arg" in
+            --load)
+              args+=(--output=type=image)
+              has_output=1
+              continue
+              ;;
+            -o | -o* | --output | --output=* | --push) has_output=1 ;;
+          esac
+          args+=("$arg")
+        done
+        [ -n "$has_output" ] || args+=(--output=type=image)
+        exec ${buildxExe} build "''${args[@]}"
+      fi
       exec ${buildxExe} "$@"
     fi
     exec ${colimaPkg}/bin/colima nerdctl -- --namespace k8s.io "$@"
