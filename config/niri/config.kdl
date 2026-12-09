@@ -21,9 +21,17 @@ input {
     }
 }
 
+// Niri places DP-8 after these explicitly positioned displays.
+output "eDP-1" {
+    scale 2
+    position x=0 y=0
+}
+
 output "DP-7" {
     mode "3840x2160@60"
     scale 1.75
+    // The built-in display is 2880 pixels wide at 2× scale.
+    position x=1440 y=0
 }
 
 // Settings that influence how windows are positioned and sized.
