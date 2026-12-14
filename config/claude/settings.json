@@ -70,6 +70,13 @@
   "outputStyle": "simple-english:simple-english",
   "sandbox": {
     "enabled": true,
+    "filesystem": {
+      "allowWrite": ["~/.agent-browser"]
+    },
+    "network": {
+      "allowLocalBinding": true,
+      "allowUnixSockets": ["~/.agent-browser"]
+    },
     "allowUnsandboxedCommands": false,
     "excludedCommands": [
       "just *",

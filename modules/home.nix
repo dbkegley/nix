@@ -31,6 +31,7 @@
   ]
   # Darwin-only modules
   ++ lib.optionals isDarwin [
+    ./user/agent-browser.nix
     ./user/claude.nix
     ./user/colima.nix
   ];
