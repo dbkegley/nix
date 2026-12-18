@@ -1,0 +1,37 @@
+model_provider = "amazon-bedrock"
+model = "openai.gpt-6.2-sol"
+
+[model_providers.amazon-bedrock.aws]
+profile = "claude"
+region = "us-east-1"
+
+sandbox_mode = "workspace-write"
+approval_policy = "never"
+
+developer_instructions = """
+When drafting commit messages or pull requests, omit AI attribution, including Co-authored-by trailers for AI assistants and generated-by footers. Prefer jj instead of git for source control, only falling back to git if jj is unavailable. When running jj commands, always use the readonly `--ignore-working-copy` flag to avoid conflicts.
+"""
+
+[marketplaces.simple-english]
+source_type = "local"
+source = "/Users/david/.codex/marketplaces/simple-english"
+
+[plugins."simple-english@simple-english"]
+enabled = true
+
+[[hooks.PreToolUse]]
+matcher = "^Bash$"
+
+[[hooks.PreToolUse.hooks]]
+type = "command"
+command = '"$HOME/.codex/hooks/block-vcs-writes"'
+
+[tui]
+screen_reader_detection_done = true
+
+[tui.keymap.list]
+move_down = ["down", "alt-j", "ctrl-j"]
+move_up = ["up", "alt-k", "ctrl-k"]
+
+[projects."/Users/david/nix"]
+trust_level = "trusted"

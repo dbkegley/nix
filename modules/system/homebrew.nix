@@ -25,5 +25,11 @@
       upgrade = true;
       cleanup = "zap";
     };
+
+    casks = [
+      # OpenAI Codex CLI. Its configuration lives in modules/user/codex.nix,
+      # a home-manager module, which cannot declare Homebrew packages.
+      "codex"
+    ];
   };
 }

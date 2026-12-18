@@ -13,6 +13,7 @@
     ./user/ghostty.nix
     ./user/git.nix
     ./user/claude-code.nix
+    ./user/codex.nix
     ./user/jj.nix
     ./user/helix.nix
     ./user/kubectl.nix
@@ -25,7 +26,6 @@
   ]
   # Linux-only modules
   ++ lib.optionals (!isDarwin) [
-    ./user/codex.nix
     ./user/niri.nix
     ./user/noctalia.nix
   ]

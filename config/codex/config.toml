@@ -2,9 +2,7 @@ sandbox_mode = "workspace-write"
 approval_policy = "never"
 
 developer_instructions = """
-When drafting commit messages or pull requests, omit AI attribution, including Co-authored-by trailers for AI assistants and generated-by footers. Prefer jj instead of git for source control, only falling back to git if jj is unavailable. When
-running jj commands, always use the readonly
-`--ignore-working-copy` flag to avoid conflicts.
+When drafting commit messages or pull requests, omit AI attribution, including Co-authored-by trailers for AI assistants and generated-by footers. Prefer jj instead of git for source control, only falling back to git if jj is unavailable. When running jj commands, always use the readonly `--ignore-working-copy` flag to avoid conflicts.
 """
 
 [marketplaces.simple-english]
