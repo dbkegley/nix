@@ -48,10 +48,11 @@
       url = "github:dbkegley/helix/main";
     };
 
-    # Mitos editor (installs the `ms` binary), built from source with the
-    # upstream flake. To update, run `nix flake update mitos`.
+    # Mitos editor (installs the `ms` binary), built from source with the flake
+    # in my fork's `agents` branch, which adds the agent commands bound under
+    # space-i in modules/user/mitos.nix. To update, run `nix flake update mitos`.
     mitos = {
-      url = "github:mitos-editor/mitos";
+      url = "github:dbkegley/mitos/agents";
     };
 
     # Steel plugin for helix that reloads open files when they change on disk.

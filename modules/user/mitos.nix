@@ -9,6 +9,24 @@
 }:
 let
   toml = pkgs.formats.toml { };
+
+  # Space-i menu for the agent commands from the `agents` branch of the mitos
+  # fork (see the mitos input in flake.nix). Normal and select mode share it.
+  agentKeys = {
+    label = "Agent";
+    i = {
+      label = "Send to agent";
+      command = ":agent-send";
+    };
+    s = {
+      label = "Select agent";
+      command = ":agent-select";
+    };
+    a = {
+      label = "Approve agent connection";
+      command = ":agent-approve";
+    };
+  };
 in
 {
   config = {
@@ -68,7 +86,10 @@ in
             "collapse_selection"
             "keep_primary_selection"
           ];
+          space.i = agentKeys;
         };
+
+        keys.select.space.i = agentKeys;
 
         # Applies to every picker (file, buffer, git, file explorer, and others).
         keys.picker = {
@@ -138,11 +159,19 @@ in
         language-server.pyright.config.python.analysis.typeCheckingMode = "basic";
       };
 
+      # Turns on the agent features of the `agents` branch.
+      "mitos/agents.toml".source = toml.generate "mitos-agents.toml" {
+        enabled = true;
+      };
+
       "mitos/ignore".text = ''
         !.github/
         .github/styles
         !.gitignore
         !.gitattributes
+        !.codex/
+        !.claude/
+        !.mcp.json
       '';
     };
   };
